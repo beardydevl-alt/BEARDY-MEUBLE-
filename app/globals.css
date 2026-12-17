@@ -97,3 +97,15 @@
  .ref-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#7a8580}.ref-bottom-nav svg{width:18px;height:18px}.ref-bottom-nav a.active{color:var(--ref-green);font-weight:700}
  .ref-shop-title{margin-top:25px}.ref-product-card-shop>img,.ref-product-card-shop>.product-placeholder{height:155px}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ref-shop-tools{align-items:flex-start}.shop-filter{flex-wrap:nowrap;overflow-x:auto;width:100%;max-width:100%;padding-bottom:5px}.shop-filter button{white-space:nowrap}.ref-sort{margin-left:auto}.checkout{border-radius:16px;background:#fff;border:1px solid #edf0ee}.ref-sticky-cart{bottom:82px}
 }
+
+/* Oakory reference: compact rounded filter chips and responsive product discovery */
+.ref-filter-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.ref-filter-chips button,.ref-filter-chips label{display:inline-flex;align-items:center;gap:7px;border:1px solid #e8ecea;background:#fff;color:#26332e;border-radius:22px;padding:9px 13px;font-size:10px;white-space:nowrap;cursor:pointer}
+.ref-filter-chips select{border:0;background:transparent;color:inherit;font-size:10px;outline:0;max-width:110px}
+.ref-filter-panel{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:16px;background:#fff;border:1px solid #e8ecea;border-radius:14px;margin:8px 0 18px}
+.ref-filter-panel label{display:grid;gap:7px;font-size:10px;color:#68736d}
+.ref-filter-panel input{border:1px solid #e8ecea;border-radius:9px;padding:10px;font:inherit;min-width:0}
+.ref-filter-panel button{background:var(--ref-green);border:0;border-radius:9px;color:#fff;padding:11px 14px;font-size:10px;cursor:pointer}
+.ref-product-card-shop>img,.ref-product-card-shop>.product-placeholder{width:100%;object-fit:cover;background:#f0f1ed}
+.ref-product-card-shop h3 a{color:inherit}
+@media(max-width:760px){.ref-filter-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.ref-filter-panel{grid-template-columns:1fr 1fr}.ref-filter-panel button{grid-column:1/-1}.ref-product-card-shop>img,.ref-product-card-shop>.product-placeholder{height:auto;aspect-ratio:1/1}.ref-bottom-nav{grid-template-columns:repeat(5,1fr)}}
