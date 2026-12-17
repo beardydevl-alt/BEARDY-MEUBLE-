@@ -83,6 +83,7 @@ revoke insert, update, delete on public.order_items from anon;
 grant select, update on public.orders to authenticated;
 grant select, insert, update, delete on public.order_items to authenticated;
 grant select, insert, update, delete on public.categories, public.products, public.delivery_fees to authenticated;
+grant select on public.admin_users to authenticated;
 
 -- Reserve stock only when the admin confirms an order; restore it if a confirmed order is cancelled.
 create or replace function public.apply_beardy_order_stock()
