@@ -64,6 +64,12 @@ drop policy if exists "Staff view and manage order lines" on public.order_items;
 drop policy if exists "Guest create orders" on public.orders;
 drop policy if exists "Guest add order lines" on public.order_items;
 
+drop policy if exists "Admins manage categories" on public.categories;
+drop policy if exists "Admins manage products" on public.products;
+drop policy if exists "Admins manage delivery fees" on public.delivery_fees;
+drop policy if exists "Admins manage orders" on public.orders;
+drop policy if exists "Admins manage order lines" on public.order_items;
+drop policy if exists "Admins read admin roster" on public.admin_users;
 create policy "Admins manage categories" on public.categories for all to authenticated using(public.is_beardy_admin()) with check(public.is_beardy_admin());
 create policy "Admins manage products" on public.products for all to authenticated using(public.is_beardy_admin()) with check(public.is_beardy_admin());
 create policy "Admins manage delivery fees" on public.delivery_fees for all to authenticated using(public.is_beardy_admin()) with check(public.is_beardy_admin());
