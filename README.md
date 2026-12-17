@@ -20,7 +20,7 @@ Premium ready-made furniture storefront for Algeria. French + Arabic, DZD, guest
    values ('PASTE_AUTH_USER_UUID_HERE')
    on conflict do nothing;
    ```
-7. Open `/admin`, sign in, add real products and images, and set delivery fees for the wilayas you serve.
+7. Open `/admin`, sign in, add real products and images, and configure delivery fees for the 69 wilayas. All 69 wilayas are preloaded but disabled until an admin sets a delivery fee and activates each one.
 
 The schema enables public read access only to active products, categories, delivery fees and product images. Admin write access is restricted to UUIDs listed in `admin_users`. Guest orders are submitted through the atomic `place_beardy_order` database function; the database calculates prices and delivery fees itself. Stock is reduced when an order is confirmed by an admin and restored if a confirmed order is cancelled.
 
