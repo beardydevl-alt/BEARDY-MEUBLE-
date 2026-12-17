@@ -21,3 +21,22 @@
 .shop-benefits small{font-size:10px;color:var(--muted);margin-top:5px}
 [dir=rtl] .shop-promo-copy{align-items:flex-start}
 @media(max-width:760px){.shop-promo{margin:0 5.5% 55px;grid-template-columns:1fr}.shop-promo-image{min-height:240px}.shop-promo-copy{padding:28px 22px}.shop-benefits{grid-template-columns:1fr;margin-bottom:55px}.shop-benefits>div{border-right:0;border-bottom:1px solid var(--line);padding:17px 10px}.shop-benefits>div:last-child{border-bottom:0}}
+
+.shop-filter{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0}
+.shop-filter button{border:1px solid var(--line);background:transparent;padding:9px 14px;border-radius:30px;font-size:11px;cursor:pointer}
+.shop-filter button.active,.shop-filter button:hover{background:var(--ink);color:var(--paper)}
+.catalogue-note{padding:14px 18px;background:#e9ebe2;border-left:3px solid var(--ink);font-size:12px;line-height:1.6}
+.quantity-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quantity-actions span{display:flex;align-items:center;gap:9px}
+.quantity-actions button,.location-button{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;padding:9px 12px!important}
+.shop-head-actions{display:flex;align-items:center;gap:20px}
+.shop-footer{margin-top:65px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:25px;align-items:center;flex-wrap:wrap;font-size:12px}
+.admin-order{padding:18px 0;border-bottom:1px solid var(--line)}
+.admin-order-head,.admin-order-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-order p{font-size:12px;color:var(--muted);line-height:1.6}
+.admin-order-actions a{font-size:12px;text-decoration:underline}
+.admin-order-actions select{max-width:220px}
+.floating-contact{position:fixed;z-index:20;right:22px;bottom:22px;display:flex;flex-direction:column;gap:10px}
+.floating-contact a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#171815;color:white;box-shadow:0 4px 18px #0002;font-size:10px;font-weight:700}
+[dir=rtl] .floating-contact{right:auto;left:22px}
+@media(max-width:760px){.shop-filter{gap:6px}.shop-filter button{font-size:10px;padding:8px 11px}.shop-footer{gap:15px}.floating-contact{right:13px;bottom:13px}.floating-contact a{width:44px;height:44px}}
