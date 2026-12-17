@@ -115,6 +115,56 @@ begin
     nullif(trim(p_commune),'') is null or nullif(trim(p_delivery_address),'') is null then
    raise exception 'Veuillez remplir les informations obligatoires.';
  end if;
+ if trim(p_customer_phone) !~ '^0[5-7][0-9]{8}
+ if p_items is null or jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items)=0 then raise exception 'Votre panier est vide.'; end if;
+ select fee into v_fee from public.delivery_fees where wilaya_code=p_wilaya_code and active=true;
+ if v_fee is null then raise exception 'Veuillez choisir une wilaya valide.'; end if;
+ for item in select value from jsonb_array_elements(p_items) loop
+   v_qty:=greatest(0,least(99,coalesce((item->>'quantity')::int,0)));
+   select * into v_product from public.products where id=(item->>'product_id')::uuid and active=true;
+   if not found or v_qty<1 then raise exception 'Un produit du panier est invalide.'; end if;
+   if v_product.stock_quantity<v_qty then raise exception 'Stock insuffisant pour: %',v_product.name_fr; end if;
+   v_subtotal:=v_subtotal+(v_product.price*v_qty);
+ end loop;
+ insert into public.orders(customer_name,customer_phone,wilaya_code,commune,delivery_address,delivery_notes,latitude,longitude,status,payment_method,subtotal,delivery_fee,total)
+ values(trim(p_customer_name),trim(p_customer_phone),p_wilaya_code,trim(p_commune),trim(p_delivery_address),nullif(trim(p_delivery_notes),''),p_latitude,p_longitude,'new','cod',v_subtotal,v_fee,v_subtotal+v_fee)
+ returning id,orders.order_number into v_order_id,v_number;
+ for item in select value from jsonb_array_elements(p_items) loop
+   v_qty:=(item->>'quantity')::int;
+   select * into v_product from public.products where id=(item->>'product_id')::uuid and active=true;
+   insert into public.order_items(order_id,product_id,product_name,unit_price,quantity)
+   values(v_order_id,v_product.id,v_product.name_fr,v_product.price,v_qty);
+ end loop;
+ return query select v_order_id,v_number,v_subtotal,v_fee,v_subtotal+v_fee;
+end; $$;
+revoke all on function public.place_beardy_order(text,text,text,text,text,text,double precision,double precision,jsonb) from public;
+grant execute on function public.place_beardy_order(text,text,text,text,text,text,double precision,double precision,jsonb) to anon,authenticated;
+
+insert into public.categories(name_fr,name_ar,slug,sort_order) values
+('Meubles TV','طاولات التلفاز','meubles-tv',1),('Armoires','خزائن','armoires',2),('Dressings','غرف الملابس','dressings',3),
+('Bureaux','مكاتب','bureaux',4),('Chambres à coucher','غرف النوم','chambres',5),('Cuisines','مطابخ','cuisines',6),
+('Tables et consoles','طاولات ووحدات','tables-consoles',7),('Meubles de rangement','أثاث التخزين','rangement',8),('Autres meubles','أثاث آخر','autres',9)
+on conflict(slug) do nothing;
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('products','products',true,5242880,array['image/jpeg','image/png','image/webp'])
+on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+drop policy if exists "Public read product images" on storage.objects;
+drop policy if exists "Authenticated upload product images" on storage.objects;
+drop policy if exists "Authenticated update product images" on storage.objects;
+drop policy if exists "Authenticated delete product images" on storage.objects;
+drop policy if exists "Admins upload product images" on storage.objects;
+drop policy if exists "Admins update product images" on storage.objects;
+drop policy if exists "Admins delete product images" on storage.objects;
+create policy "Public read product images" on storage.objects for select using(bucket_id='products');
+create policy "Admins upload product images" on storage.objects for insert to authenticated with check(bucket_id='products' and public.is_beardy_admin());
+create policy "Admins update product images" on storage.objects for update to authenticated using(bucket_id='products' and public.is_beardy_admin()) with check(bucket_id='products' and public.is_beardy_admin());
+create policy "Admins delete product images" on storage.objects for delete to authenticated using(bucket_id='products' and public.is_beardy_admin());
+
+-- ADMIN BOOTSTRAP (run after creating the owner in Supabase Authentication):
+-- Replace YOUR_AUTH_USER_UUID with the Auth user's UUID, then run:
+-- insert into public.admin_users(user_id) values ('YOUR_AUTH_USER_UUID') on conflict do nothing;
+ then raise exception 'Numéro de téléphone algérien invalide.'; end if;
  if p_items is null or jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items)=0 then raise exception 'Votre panier est vide.'; end if;
  select fee into v_fee from public.delivery_fees where wilaya_code=p_wilaya_code and active=true;
  if v_fee is null then raise exception 'Veuillez choisir une wilaya valide.'; end if;
