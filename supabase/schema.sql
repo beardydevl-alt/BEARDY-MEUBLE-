@@ -72,9 +72,11 @@ create policy "Admins manage order lines" on public.order_items for all to authe
 create policy "Admins read admin roster" on public.admin_users for select to authenticated using(user_id=auth.uid());
 
 -- No public direct inserts/updates. Orders must use place_beardy_order() below.
-revoke insert, update, delete on public.orders from anon, authenticated;
-revoke insert, update, delete on public.order_items from anon, authenticated;
-grant select on public.orders, public.order_items to authenticated;
+revoke insert, update, delete on public.orders from anon;
+revoke insert, update, delete on public.order_items from anon;
+grant select, update on public.orders to authenticated;
+grant select, insert, update, delete on public.order_items to authenticated;
+grant select, insert, update, delete on public.categories, public.products, public.delivery_fees to authenticated;
 
 -- Reserve stock only when the admin confirms an order; restore it if a confirmed order is cancelled.
 create or replace function public.apply_beardy_order_stock()
@@ -157,3 +159,7 @@ create policy "Public read product images" on storage.objects for select using(b
 create policy "Admins upload product images" on storage.objects for insert to authenticated with check(bucket_id='products' and public.is_beardy_admin());
 create policy "Admins update product images" on storage.objects for update to authenticated using(bucket_id='products' and public.is_beardy_admin()) with check(bucket_id='products' and public.is_beardy_admin());
 create policy "Admins delete product images" on storage.objects for delete to authenticated using(bucket_id='products' and public.is_beardy_admin());
+
+-- ADMIN BOOTSTRAP (run after creating the owner in Supabase Authentication):
+-- Replace YOUR_AUTH_USER_UUID with the Auth user's UUID, then run:
+-- insert into public.admin_users(user_id) values ('YOUR_AUTH_USER_UUID') on conflict do nothing;
