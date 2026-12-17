@@ -115,7 +115,7 @@ begin
     nullif(trim(p_commune),'') is null or nullif(trim(p_delivery_address),'') is null then
    raise exception 'Veuillez remplir les informations obligatoires.';
  end if;
- if trim(p_customer_phone) !~ '^0[5-7][0-9]{8}
+ if trim(p_customer_phone) !~ '^0[5-7][0-9]{8}$' then raise exception 'Numéro de téléphone algérien invalide.'; end if;
  if p_items is null or jsonb_typeof(p_items)<>'array' or jsonb_array_length(p_items)=0 then raise exception 'Votre panier est vide.'; end if;
  select fee into v_fee from public.delivery_fees where wilaya_code=p_wilaya_code and active=true;
  if v_fee is null then raise exception 'Veuillez choisir une wilaya valide.'; end if;
