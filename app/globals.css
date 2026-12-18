@@ -331,3 +331,44 @@ body:not(:has(main.admin)) a[href*="/admin"],
 body:not(:has(main.admin)) a[href*="#product-editor"] {
   display: none !important;
 }
+
+
+/* BEARDY catalogue — compact glass category rail with a fluid morphing active pill */
+.shop .ref-shop-tools{min-width:0}
+.shop .shop-filter{
+  display:flex;flex-wrap:nowrap;align-items:center;gap:8px;
+  width:100%;max-width:100%;min-width:0;
+  margin:14px 0 16px;padding:7px;
+  overflow-x:auto;overflow-y:hidden;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:18px;
+  background:rgba(255,255,255,.48);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);
+  backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:0 8px 28px rgba(28,43,35,.07),inset 0 1px 0 rgba(255,255,255,.8);
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;
+}
+.shop .shop-filter::-webkit-scrollbar{display:none}
+.shop .shop-filter button{
+  position:relative;isolation:isolate;flex:0 0 auto;
+  min-height:42px;padding:0 18px;
+  border:1px solid transparent;border-radius:13px;
+  background:transparent;color:#536057;
+  font-size:12px;font-weight:650;white-space:nowrap;
+  cursor:pointer;scroll-snap-align:start;
+  transition:color .28s ease,background .32s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.shop .shop-filter button:hover{background:rgba(255,255,255,.7);color:#173b32;transform:translateY(-1px)}
+.shop .shop-filter button.active{
+  color:#fff;background:linear-gradient(135deg,#244d40,#102d25);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:0 5px 14px rgba(23,59,50,.22),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.shop .shop-filter button:focus-visible{outline:2px solid #6b9683;outline-offset:3px}
+@media(max-width:760px){
+  .shop .shop-filter{margin:12px -14px 14px;width:calc(100% + 28px);max-width:none;padding:7px 14px;border-radius:0 16px 16px 0}
+  .shop[dir="rtl"] .shop-filter{border-radius:16px 0 0 16px}
+  .shop .shop-filter button{min-height:40px;padding:0 15px;font-size:11px}
+}
