@@ -324,3 +324,10 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
  .premium-quantity,.premium-add-cart,.premium-buy-now{grid-column:1}
  .shop-head-actions{gap:8px}
 }
+
+
+/* Keep admin entry points private: never show admin/editor links on public storefront pages. */
+body:not(:has(main.admin)) a[href*="/admin"],
+body:not(:has(main.admin)) a[href*="#product-editor"] {
+  display: none !important;
+}
