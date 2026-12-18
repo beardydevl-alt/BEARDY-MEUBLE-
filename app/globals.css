@@ -125,4 +125,5 @@
 .product-full-description{white-space:pre-line}
 .product-details-link{font-size:11px;color:var(--ref-green);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:3px 0}
 @media(max-width:760px){.product-order-actions{display:grid;grid-template-columns:1fr}.product-order-actions .pill{justify-content:center}.product-information{padding:17px}}
-\n.product-feature-list{margin-top:18px;padding-top:14px;border-top:1px solid #edf0ee}.product-feature-list h3{font-size:14px;margin:0 0 8px}.product-feature-list p{white-space:pre-line;font-size:12px;line-height:1.8;color:#5f6964}.checkout{scroll-margin-top:28px;padding-bottom:120px}.ref-sticky-cart{bottom:16px}.product-order-actions{position:static}\n
+
+.product-feature-list{margin-top:18px;padding-top:14px;border-top:1px solid #edf0ee}.product-feature-list h3{font-size:14px;margin:0 0 8px}.product-feature-list p{white-space:pre-line;font-size:12px;line-height:1.8;color:#5f6964}.checkout{scroll-margin-top:28px;padding-bottom:120px}.ref-sticky-cart{bottom:16px}.product-order-actions{position:static}
