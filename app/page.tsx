@@ -28,6 +28,6 @@ export default function Home(){
   </section>
   <section className="ref-benefits"><div><ShieldCheck/><strong>{t('Qualité sélectionnée','جودة مختارة')}</strong><small>{t('Un mobilier pensé pour durer','أثاث مصمم ليدوم')}</small></div><div><Truck/><strong>{t('Livraison en Algérie','التوصيل في الجزائر')}</strong><small>{t('Selon votre wilaya','حسب ولايتك')}</small></div><div><RotateCcw/><strong>{t('Commande simple','طلب سهل')}</strong><small>{t('Paiement à la livraison','الدفع عند الاستلام')}</small></div></section>
   <footer className="ref-footer"><a href="/">BEARDY MEUBLE</a><span>© {new Date().getFullYear()} · Algérie</span><a href="https://wa.me/2135531886650" target="_blank" rel="noreferrer">WhatsApp</a></footer>
-  <nav className="ref-bottom-nav"><a className="active" href="/"><House/><span>{t('Accueil','الرئيسية')}</span></a><a href="/boutique"><Grid2X2/><span>{t('Boutique','المتجر')}</span></a><a href="/boutique"><ShoppingCart/><span>{t('Commander','اطلب')}</span></a><a href="/admin"><UserRound/><span>{t('Admin','الإدارة')}</span></a></nav>
+  <nav className="ref-bottom-nav"><a className="active" href="/"><House/><span>{t('Accueil','الرئيسية')}</span></a><a href="/boutique"><Grid2X2/><span>{t('Boutique','المتجر')}</span></a><a href="/boutique"><ShoppingCart/><span>{t('Commander','اطلب')}</span></a></nav>
  </main>;
 }
