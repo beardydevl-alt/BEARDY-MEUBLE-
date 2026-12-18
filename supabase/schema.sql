@@ -15,7 +15,7 @@ create table if not exists public.products (
  created_at timestamptz default now(), updated_at timestamptz default now(), check(cardinality(images)<=5)
 );
 alter table public.products add column if not exists discount_starts_at timestamptz;
-alter table public.products add column if not exists discount_ends_at timestamptz;
+alter table public.products add column if not exists discount_ends_at timestamptz;\nalter table public.products add column if not exists sku text;\nalter table public.products add column if not exists dimensions text;\nalter table public.products add column if not exists material text;\nalter table public.products add column if not exists color text;\nalter table public.products add column if not exists finish text;\nalter table public.products add column if not exists features text;
 
 create table if not exists public.delivery_fees (
  wilaya_code text primary key, wilaya_fr text not null, wilaya_ar text, fee numeric(12,2) not null default 0 check(fee>=0), active boolean default true
